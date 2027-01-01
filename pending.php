@@ -1568,6 +1568,8 @@ else{
   </div>
 </div>
 
+<?php include 'php/requires/borangFormModal.php'; ?>
+
 <div class="modal fade" id="printSuratModal"> 
   <div class="modal-dialog modal-xl" style="max-width: 90%;">
     <div class="modal-content">
@@ -2950,12 +2952,17 @@ $(function () {
         var doubleSided = $('#printBorangForm').find('#doubleSided').val();
 
         if(printType == 'SINGLE'){
-          window.open('php/printBorang.php?userID='+id+'&file='+type+'&validator='+validate+'&printType='+printType+'&actualPrintDate='+actualPrintDate+'&doubleSided=N&status=Pending', '_blank');
+          var url = 'php/printBorang.php?userID='+id+'&file='+type+'&validator='+validate+'&printType='+printType+'&actualPrintDate='+actualPrintDate+'&doubleSided=N&status=Pending';
+          var validators = [validate];
         }else{
-          window.open('php/printMergedBorang.php?userID='+id+'&actualPrintDate='+actualPrintDate+'&doubleSided='+doubleSided, '_blank');
+          var url = 'php/printMergedBorang.php?userID='+id+'&actualPrintDate='+actualPrintDate+'&doubleSided='+doubleSided;
+          var validators = orderTable.column(4).data().toArray();
         }
 
-        $('#printBorangModal').modal('hide');
+        // Wait for this modal to close: Bootstrap 4 does not support stacked modals
+        $('#printBorangModal').one('hidden.bs.modal', function () {
+          openBorang(url, validators);
+        }).modal('hide');
       }
       else if($('#printSuratModal').hasClass('show')){
         $.post('php/printSurat.php', $('#printSuratForm').serialize(), function(data){

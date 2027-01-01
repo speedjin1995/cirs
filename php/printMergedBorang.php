@@ -221,6 +221,8 @@ if(isset($_GET['userID'], $_GET['actualPrintDate'])){
     $actualPrintDate = $_GET['actualPrintDate'];
     $tickImage = '../assets/tick.png';
     $dmsbLogo = '../assets/DMCM.jpeg';
+    $isTribumi = ($_GET['formType'] ?? '') === 'TRIBUMI';
+    $deFormPrefix = $isTribumi ? 'forms/Tribumi/TRIBUMI_' : 'forms/DE_Metrology/DMSB_';
     $currentDateTime = date('d/m/Y - h:i:sA');  // Format: DD/MM/YYYY - HH:MM:SS AM/PM
     $currentDate = date('d/m/Y');  // Format: DD/MM/YYYY
     $currentTime = date('h:i:sA');  // Format: HH:MM:SS AM/PM
@@ -546,7 +548,7 @@ if(isset($_GET['userID'], $_GET['actualPrintDate'])){
                 }
             }
             else if($file == 'ATK' && $validator == 'DE METROLOGY'){
-                $fillFile = 'forms/DE_Metrology/DMSB_ATK.pdf';
+                $fillFile = $deFormPrefix.'ATK.pdf';
                 $pageCount = $pdf->setSourceFile($fillFile);
         
                 $loadcells = json_decode($res['load_cells_info'], true);
@@ -957,7 +959,7 @@ if(isset($_GET['userID'], $_GET['actualPrintDate'])){
                 }
             }
             else if($file == 'ATP (MOTORCAR)' && $validator == 'DE METROLOGY'){
-                $fillFile = 'forms/DE_Metrology/DMSB_ATP_MOTOCAR.pdf';
+                $fillFile = $deFormPrefix.'ATP_MOTOCAR.pdf';
                 $pageCount = $pdf->setSourceFile($fillFile);
                 $nilais = json_decode($res['nilais'], true);
         
@@ -1227,7 +1229,7 @@ if(isset($_GET['userID'], $_GET['actualPrintDate'])){
                 }
             }
             else if($file == 'ATP-AUTO MACHINE' && $validator == 'DE METROLOGY'){
-                $fillFile = 'forms/DE_Metrology/DMSB_ATP.pdf';
+                $fillFile = $deFormPrefix.'ATP.pdf';
                 $pageCount = $pdf->setSourceFile($fillFile);
         
                 $capacity = $res['capacity'];
@@ -1482,7 +1484,7 @@ if(isset($_GET['userID'], $_GET['actualPrintDate'])){
                 }
             }
             else if(str_contains($file, 'ATP') && $validator == 'DE METROLOGY'){
-                $fillFile = 'forms/DE_Metrology/DMSB_ATP.pdf';
+                $fillFile = $deFormPrefix.'ATP.pdf';
                 $pageCount = $pdf->setSourceFile($fillFile);
         
                 $capacityValue = null;
@@ -1739,7 +1741,7 @@ if(isset($_GET['userID'], $_GET['actualPrintDate'])){
                 }
             }
             else if($file == 'ATS' && $validator == 'DE METROLOGY'){
-                $fillFile = 'forms/DE_Metrology/DMSB_ATS.pdf';
+                $fillFile = $deFormPrefix.'ATS.pdf';
                 $pageCount = $pdf->setSourceFile($fillFile);
         
                 $capacityValue = null;
@@ -2003,7 +2005,7 @@ if(isset($_GET['userID'], $_GET['actualPrintDate'])){
                 }
             }
             else if($file == 'ATE' && $validator == 'DE METROLOGY'){
-                $fillFile = 'forms/DE_Metrology/DMSB_ATE.pdf';
+                $fillFile = $deFormPrefix.'ATE.pdf';
                 $pageCount = $pdf->setSourceFile($fillFile);
         
                 $capacityValue = null;
@@ -2259,7 +2261,7 @@ if(isset($_GET['userID'], $_GET['actualPrintDate'])){
                 }
             }
             else if($file == 'BTU' && $validator == 'DE METROLOGY'){
-                $fillFile = 'forms/DE_Metrology/DMSB_BTU.pdf';
+                $fillFile = $deFormPrefix.'BTU.pdf';
                 $pageCount = $pdf->setSourceFile($fillFile);
         
                 $capacityValue = null;
@@ -2505,7 +2507,7 @@ if(isset($_GET['userID'], $_GET['actualPrintDate'])){
                 }
             }
             else if(str_contains($file, 'ATN') && $validator == 'DE METROLOGY'){
-                $fillFile = 'forms/DE_Metrology/DMSB_ATN.pdf';
+                $fillFile = $deFormPrefix.'ATN.pdf';
                 $pageCount = $pdf->setSourceFile($fillFile);
         
                 $capacityValue = null;
@@ -2795,7 +2797,7 @@ if(isset($_GET['userID'], $_GET['actualPrintDate'])){
                 }
             }
             else if($file == 'SLL' && $validator == 'DE METROLOGY'){
-                $fillFile = 'forms/DE_Metrology/DMSB_SLL.pdf';
+                $fillFile = $deFormPrefix.'SLL.pdf';
                 $pageCount = $pdf->setSourceFile($fillFile);
         
                 $capacityValue = null;
@@ -3064,7 +3066,7 @@ if(isset($_GET['userID'], $_GET['actualPrintDate'])){
                 }
             }
             else if($file == 'ATS (H)' && $validator == 'DE METROLOGY'){
-                $fillFile = 'forms/DE_Metrology/DMSB_ATS.pdf';
+                $fillFile = $deFormPrefix.'ATS.pdf';
                 $pageCount = $pdf->setSourceFile($fillFile);
         
                 $capacityValue = null;
@@ -3315,7 +3317,7 @@ if(isset($_GET['userID'], $_GET['actualPrintDate'])){
                 }
             }
             else if($file == 'SIA' && $validator == 'DE METROLOGY'){
-                $fillFile = 'forms/DE_Metrology/DMSB_SIA.pdf';
+                $fillFile = $deFormPrefix.'SIA.pdf';
                 $pageCount = $pdf->setSourceFile($fillFile);
         
                 $capacityValue = null;
@@ -3555,7 +3557,7 @@ if(isset($_GET['userID'], $_GET['actualPrintDate'])){
                 }
             }
             else if($file == 'BAP' && $validator == 'DE METROLOGY'){
-                $fillFile = 'forms/DE_Metrology/DMSB_BAP.pdf';
+                $fillFile = $deFormPrefix.'BAP.pdf';
                 $pageCount = $pdf->setSourceFile($fillFile);
         
                 $capacityValue = null;
@@ -3787,7 +3789,7 @@ if(isset($_GET['userID'], $_GET['actualPrintDate'])){
                 }
             }
             else if($file == 'SIC' && $validator == 'DE METROLOGY'){
-                $fillFile = 'forms/DE_Metrology/DMSB_SIC.pdf';
+                $fillFile = $deFormPrefix.'SIC.pdf';
                 $pageCount = $pdf->setSourceFile($fillFile);
         
                 $capacityValue = null;
@@ -3981,7 +3983,7 @@ if(isset($_GET['userID'], $_GET['actualPrintDate'])){
                 }
             }
             else if($file == 'ATL' && $validator == 'DE METROLOGY'){
-                $fillFile = 'forms/DE_Metrology/DMSB_ATL.pdf';
+                $fillFile = $deFormPrefix.'ATL.pdf';
                 $pageCount = $pdf->setSourceFile($fillFile);
         
                 $capacityValue = null;
@@ -4217,7 +4219,7 @@ if(isset($_GET['userID'], $_GET['actualPrintDate'])){
                 }
 
                 $btuBoxFilePath = [];
-                $fillFile = 'forms/DE_Metrology/DMSB_BTU.pdf';
+                $fillFile = $deFormPrefix.'BTU.pdf';
         
                 $capacityValue = null;
                 $capacityDivision = null;
