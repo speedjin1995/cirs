@@ -1354,6 +1354,8 @@ else{
   </div>
 </div>
 
+<?php include 'php/requires/borangFormModal.php'; ?>
+
 <script type="text/html" id="atkDetails">
   <div class="card card-primary">
     <div class="card-body">
@@ -5595,7 +5597,7 @@ function deactivate(id) {
 function print(id, type, validate) {
   var actualPrintDate = null;
   var printType = 'SINGLE';
-  window.open('php/printBorang.php?userID='+id+'&file='+type+'&validator='+validate+'&printType='+printType+'&actualPrintDate='+actualPrintDate+'&doubleSided=N&status=Complete', '_blank');
+  openBorang('php/printBorang.php?userID='+id+'&file='+type+'&validator='+validate+'&printType='+printType+'&actualPrintDate='+actualPrintDate+'&doubleSided=N&status=Complete', [validate]);
 }
 
 function portrait(id) {

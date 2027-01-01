@@ -228,6 +228,9 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
     $actualPrintDate = $_GET['actualPrintDate'];
     $tickImage = '../assets/tick.png';
     $dmsbLogo = '../assets/DMCM.jpeg';
+    $isTribumi = ($_GET['formType'] ?? '') === 'TRIBUMI';
+    $deFormPrefix = $isTribumi ? 'forms/Tribumi/TRIBUMI_' : 'forms/DE_Metrology/DMSB_';
+    $deFormName = $isTribumi ? 'tribumi' : 'de_metrology';
     $currentDateTime = date('d/m/Y - h:i:sA');  // Format: DD/MM/YYYY - HH:MM:SS AM/PM
     $currentDate = date('d/m/Y');  // Format: DD/MM/YYYY
     $currentTime = date('h:i:sA');  // Format: HH:MM:SS AM/PM
@@ -554,7 +557,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         $pdf->Output('D', "filled_metrology_".$_GET['file']."_form.pdf");
     }
     else if($file == 'ATK' && $validator == 'DE METROLOGY'){
-        $fillFile = 'forms/DE_Metrology/DMSB_ATK.pdf';
+        $fillFile = $deFormPrefix.'ATK.pdf';
         $pdf = new PDFWithEllipse();
         $pageCount = $pdf->setSourceFile($fillFile);
 
@@ -867,7 +870,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         }
 
         $select_stmt->close();
-        $pdf->Output('D', "filled_de_metrology_".$_GET['file']."_form.pdf");
+        $pdf->Output('D', "filled_".$deFormName."_".$_GET['file']."_form.pdf");
     }
     else if($file == 'ATP (MOTORCAR)' && $validator == 'METROLOGY'){
         $fillFile = 'forms/Metrology/ATP_MOTOCAR_FORM.pdf';
@@ -1065,7 +1068,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         $pdf->Output('D', "filled_metrology_".$_GET['file']."_form.pdf");
     }
     else if($file == 'ATP (MOTORCAR)' && $validator == 'DE METROLOGY'){
-        $fillFile = 'forms/DE_Metrology/DMSB_ATP_MOTOCAR.pdf';
+        $fillFile = $deFormPrefix.'ATP_MOTOCAR.pdf';
 
         $pdf = new PDFWithEllipse();
         $pageCount = $pdf->setSourceFile($fillFile);
@@ -1254,7 +1257,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         }
 
         $select_stmt->close();
-        $pdf->Output('D', "filled_de_metrology_".$_GET['file']."_form.pdf");
+        $pdf->Output('D', "filled_".$deFormName."_".$_GET['file']."_form.pdf");
     }
     else if($file == 'ATP-AUTO MACHINE' && $validator == 'METROLOGY'){
         $fillFile = 'forms/Metrology/ATP_FORM.pdf';
@@ -1437,7 +1440,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         $pdf->Output('D', "filled_metrology_".$_GET['file']."_form.pdf");
     }
     else if($file == 'ATP-AUTO MACHINE' && $validator == 'DE METROLOGY'){
-        $fillFile = 'forms/DE_Metrology/DMSB_ATP.pdf';
+        $fillFile = $deFormPrefix.'ATP.pdf';
 
         $pdf = new PDFWithEllipse();
         $pageCount = $pdf->setSourceFile($fillFile);
@@ -1610,7 +1613,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         }
 
         $select_stmt->close();
-        $pdf->Output('D', "filled_de_metrology_".$_GET['file']."_form.pdf");
+        $pdf->Output('D', "filled_".$deFormName."_".$_GET['file']."_form.pdf");
     }
     else if(str_contains($file, 'ATP') && $validator == 'METROLOGY'){
         $fillFile = 'forms/Metrology/ATP_FORM.pdf';
@@ -1794,7 +1797,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         $pdf->Output('D', "filled_metrology_".$_GET['file']."_form.pdf");
     }
     else if(str_contains($file, 'ATP') && $validator == 'DE METROLOGY'){
-        $fillFile = 'forms/DE_Metrology/DMSB_ATP.pdf';
+        $fillFile = $deFormPrefix.'ATP.pdf';
 
         $pdf = new PDFWithEllipse();
         $pageCount = $pdf->setSourceFile($fillFile);
@@ -1970,7 +1973,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         }
 
         $select_stmt->close();
-        $pdf->Output('D', "filled_de_metrology_".$_GET['file']."_form.pdf");
+        $pdf->Output('D', "filled_".$deFormName."_".$_GET['file']."_form.pdf");
     }
     else if($file == 'ATS' && $validator == 'METROLOGY'){
         $fillFile = 'forms/Metrology/ATS_FORM.pdf';
@@ -2151,7 +2154,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         $pdf->Output('D', "filled_metrology_".$_GET['file']."_form.pdf");
     }
     else if($file == 'ATS' && $validator == 'DE METROLOGY'){
-        $fillFile = 'forms/DE_Metrology/DMSB_ATS.pdf';
+        $fillFile = $deFormPrefix.'ATS.pdf';
 
         $pdf = new PDFWithEllipse();
         $pageCount = $pdf->setSourceFile($fillFile);
@@ -2334,7 +2337,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         }
 
         $select_stmt->close();
-        $pdf->Output('D', "filled_de_metrology_".$_GET['file']."_form.pdf");
+        $pdf->Output('D', "filled_".$deFormName."_".$_GET['file']."_form.pdf");
     }
     else if($file == 'ATE' && $validator == 'METROLOGY'){
         $fillFile = 'forms/Metrology/ATE_FORM.pdf';
@@ -2517,7 +2520,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         $pdf->Output('D', "filled_metrology_".$_GET['file']."_form.pdf");
     }
     else if($file == 'ATE' && $validator == 'DE METROLOGY'){
-        $fillFile = 'forms/DE_Metrology/DMSB_ATE.pdf';
+        $fillFile = $deFormPrefix.'ATE.pdf';
 
         $pdf = new PDFWithEllipse();
         $pageCount = $pdf->setSourceFile($fillFile);
@@ -2696,7 +2699,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         }
 
         $select_stmt->close();
-        $pdf->Output('D', "filled_de_metrology_".$_GET['file']."_form.pdf");
+        $pdf->Output('D', "filled_".$deFormName."_".$_GET['file']."_form.pdf");
     }
     else if($file == 'BTU' && $validator == 'METROLOGY'){
         $fillFile = 'forms/Metrology/BU_FORM.pdf';
@@ -2875,7 +2878,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         $pdf->Output('D', "filled_metrology_".$_GET['file']."_form.pdf");
     }
     else if($file == 'BTU' && $validator == 'DE METROLOGY'){
-        $fillFile = 'forms/DE_Metrology/DMSB_BTU.pdf';
+        $fillFile = $deFormPrefix.'BTU.pdf';
 
         $pdf = new PDFWithEllipse();
         $pageCount = $pdf->setSourceFile($fillFile);
@@ -3043,7 +3046,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         }
 
         $select_stmt->close();
-        $pdf->Output('D', "filled_de_metrology_".$_GET['file']."_form.pdf");
+        $pdf->Output('D', "filled_".$deFormName."_".$_GET['file']."_form.pdf");
     }
     else if(str_contains($file, 'ATN') && $validator == 'METROLOGY'){
         $fillFile = 'forms/Metrology/ATN_FORM.pdf';
@@ -3223,7 +3226,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         $pdf->Output('D', "filled_metrology_".$_GET['file']."_form.pdf");
     }
     else if(str_contains($file, 'ATN') && $validator == 'DE METROLOGY'){
-        $fillFile = 'forms/DE_Metrology/DMSB_ATN.pdf';
+        $fillFile = $deFormPrefix.'ATN.pdf';
 
         $pdf = new PDFWithEllipse();
         $pageCount = $pdf->setSourceFile($fillFile);
@@ -3407,7 +3410,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         }
 
         $select_stmt->close();
-        $pdf->Output('D', "filled_de_metrology_".$_GET['file']."_form.pdf");
+        $pdf->Output('D', "filled_".$deFormName."_".$_GET['file']."_form.pdf");
     }
     else if($file == 'SLL' && $validator == 'METROLOGY'){
         $fillFile = 'forms/Metrology/ATL_FORM.pdf';
@@ -3616,7 +3619,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         $pdf->Output('D', "filled_metrology_".$_GET['file']."_form.pdf");
     }
     else if($file == 'SLL' && $validator == 'DE METROLOGY'){
-        $fillFile = 'forms/DE_Metrology/DMSB_SLL.pdf';
+        $fillFile = $deFormPrefix.'SLL.pdf';
 
         $pdf = new PDFWithEllipse();
         $pageCount = $pdf->setSourceFile($fillFile);
@@ -3805,7 +3808,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         }
 
         $select_stmt->close();
-        $pdf->Output('D', "filled_de_metrology_".$_GET['file']."_form.pdf");
+        $pdf->Output('D', "filled_".$deFormName."_".$_GET['file']."_form.pdf");
     }
     else if($file == 'ATS (H)' && $validator == 'METROLOGY'){
         $fillFile = 'forms/Metrology/ATS_FORM.pdf';
@@ -3987,7 +3990,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         $pdf->Output('D', "filled_metrology_".$_GET['file']."_form.pdf");
     }
     else if($file == 'ATS (H)' && $validator == 'DE METROLOGY'){
-        $fillFile = 'forms/DE_Metrology/DMSB_ATS.pdf';
+        $fillFile = $deFormPrefix.'ATS.pdf';
 
         $pdf = new PDFWithEllipse();
         $pageCount = $pdf->setSourceFile($fillFile);
@@ -4167,7 +4170,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         }
 
         $select_stmt->close();
-        $pdf->Output('D', "filled_de_metrology_".$_GET['file']."_form.pdf");
+        $pdf->Output('D', "filled_".$deFormName."_".$_GET['file']."_form.pdf");
     }
     else if($file == 'SIA' && $validator == 'METROLOGY'){
         $fillFile = 'forms/Metrology/SIA_FORM.pdf';
@@ -4340,7 +4343,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         $pdf->Output('D', "filled_metrology_".$_GET['file']."_form.pdf");
     }
     else if($file == 'SIA' && $validator == 'DE METROLOGY'){
-        $fillFile = 'forms/DE_Metrology/DMSB_SIA.pdf';
+        $fillFile = $deFormPrefix.'SIA.pdf';
 
         $pdf = new PDFWithEllipse();
         $pageCount = $pdf->setSourceFile($fillFile);
@@ -4507,7 +4510,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         }
 
         $select_stmt->close();
-        $pdf->Output('D', "filled_de_metrology_".$_GET['file']."_form.pdf");
+        $pdf->Output('D', "filled_".$deFormName."_".$_GET['file']."_form.pdf");
     }
     else if($file == 'BAP' && $validator == 'METROLOGY'){
         $fillFile = 'forms/Metrology/BAP_FORM.pdf';
@@ -4683,7 +4686,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         $pdf->Output('D', "filled_metrology_".$_GET['file']."_form.pdf");
     }
     else if($file == 'BAP' && $validator == 'DE METROLOGY'){
-        $fillFile = 'forms/DE_Metrology/DMSB_BAP.pdf';
+        $fillFile = $deFormPrefix.'BAP.pdf';
 
         $pdf = new PDFWithEllipse();
         $pageCount = $pdf->setSourceFile($fillFile);
@@ -4853,7 +4856,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         }
 
         $select_stmt->close();
-        $pdf->Output('D', "filled_de_metrology_".$_GET['file']."_form.pdf");
+        $pdf->Output('D', "filled_".$deFormName."_".$_GET['file']."_form.pdf");
     }
     else if($file == 'SIC' && $validator == 'METROLOGY'){
         $fillFile = 'forms/Metrology/SIC_FORM.pdf';
@@ -5017,7 +5020,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         $pdf->Output('D', "filled_metrology_".$_GET['file']."_form.pdf");
     }
     else if($file == 'SIC' && $validator == 'DE METROLOGY'){
-        $fillFile = 'forms/DE_Metrology/DMSB_SIC.pdf';
+        $fillFile = $deFormPrefix.'SIC.pdf';
 
         $pdf = new PDFWithEllipse();
         $pageCount = $pdf->setSourceFile($fillFile);
@@ -5175,7 +5178,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         }
 
         $select_stmt->close();
-        $pdf->Output('D', "filled_de_metrology_".$_GET['file']."_form.pdf");
+        $pdf->Output('D', "filled_".$deFormName."_".$_GET['file']."_form.pdf");
     }
     else if($file == 'BTU - (BOX)' && $validator == 'METROLOGY'){
         // Temporary directory to save individual PDFs
@@ -5398,7 +5401,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         }
 
         $btuBoxFilePath = [];
-        $fillFile = 'forms/DE_Metrology/DMSB_BTU.pdf';
+        $fillFile = $deFormPrefix.'BTU.pdf';
 
         $select_stmt = $db->prepare("SELECT * FROM stamping A LEFT JOIN stamping_ext B ON A.id = B.stamp_id WHERE A.id = ?");
         // Check if the statement is prepared successfully
@@ -5560,7 +5563,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
                             }
                         }
     
-                        $fileName = "filled_de_metrology_".$_GET['file']."_form_{$btuBox['no']}.pdf"; 
+                        $fileName = "filled_".$deFormName."_".$_GET['file']."_form_{$btuBox['no']}.pdf"; 
                         $outputPath = $tempBtuBoxDir . DIRECTORY_SEPARATOR . $fileName;
                         $pdf->Output('F', $outputPath);
                         $btuBoxFilePath[] = $outputPath;
@@ -5594,7 +5597,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         }
 
         // Output the merged PDF
-        $mergedPdf->Output('D', "filled_de_metrology_".$_GET['file']."_form.pdf");
+        $mergedPdf->Output('D', "filled_".$deFormName."_".$_GET['file']."_form.pdf");
 
         // Clean up temporary files
         foreach ($btuBoxFilePath as $file) {
@@ -5739,7 +5742,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         $pdf->Output('D', "filled_metrology_".$_GET['file']."_form.pdf");
     }
     else if($file == 'ATL' && $validator == 'DE METROLOGY'){
-        $fillFile = 'forms/DE_Metrology/DMSB_ATL.pdf';
+        $fillFile = $deFormPrefix.'ATL.pdf';
 
         $pdf = new PDFWithEllipse();
         $pageCount = $pdf->setSourceFile($fillFile);
@@ -5872,7 +5875,7 @@ if(isset($_GET['userID'], $_GET["file"], $_GET["validator"], $_GET['actualPrintD
         }
 
         $select_stmt->close();
-        $pdf->Output('D', "filled_de_metrology_".$_GET['file']."_form.pdf");
+        $pdf->Output('D', "filled_".$deFormName."_".$_GET['file']."_form.pdf");
     }
 
     $db->close();
